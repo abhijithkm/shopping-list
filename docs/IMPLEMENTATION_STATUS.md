@@ -272,4 +272,10 @@ Not part of version 1: the owner decided on 2026-11-25 that the first release is
 
 ## Phase 6
 
-Not started: QA and accessibility pass, a release (R8) build, the privacy policy and account-deletion text, the Play data-safety notes, and the signed AAB. Plan: [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
+In progress (branch `feature/phase-6-release`). Plan: [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md).
+
+Done:
+* R8 release build (`bundleRelease`, `assembleRelease`) builds with a throwaway test key: AAB 6.94 MB, APK 3.21 MB; the minified APK launches on the API 36 emulator with no crash. Not driven by hand under R8: widget, reminders, notifications, sign-in.
+* Store and legal texts in [docs/release/](release/): [privacy policy](release/PRIVACY_POLICY.md), [account deletion](release/ACCOUNT_DELETION.md), [Data safety notes](release/PLAY_DATA_SAFETY.md), [content rating](release/PLAY_CONTENT_RATING.md) and [listing text](release/PLAY_LISTING.md). Placeholders (`[DEVELOPER NAME]`, `[CONTACT EMAIL]`, public URLs) and the points marked "confirm" are the owner's to fill in.
+
+Not started: accessibility pass (drag-handle alternatives, touch targets, font scale), baseline profile and cold-start measurement, store graphics and screenshots, an in-app link to the account-deletion page, the signed AAB with the owner's upload key.
