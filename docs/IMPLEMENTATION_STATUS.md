@@ -116,7 +116,7 @@ Everything in product requirements A to F works with no account and no network. 
 ### Known limitations
 
 - Deleting a category or a tag has no undo (the dialogs say what will happen). Item and list deletion do.
-- Drag handles have no keyboard or TalkBack alternative yet ("move up/down" actions); the accessibility pass in Phase 6 should add them. Swipe-delete has an accessible alternative (the edit sheet).
+- Drag handles now have a TalkBack alternative: each item offers "Move up" and "Move down" actions (Phase 6, `ReorderMoves.kt`; not tried with TalkBack on a device). Swipe-delete has an accessible alternative (the edit sheet).
 - The quick-add parser knows English units only; strings are English only.
 - "Updated 5 minutes ago" does not tick while the screen stays open.
 - No automated drag-and-drop test; very large lists, cold-start time and battery are Phase 6 measurements.
@@ -278,4 +278,11 @@ Done:
 * R8 release build (`bundleRelease`, `assembleRelease`) builds with a throwaway test key: AAB 6.94 MB, APK 3.21 MB; the minified APK launches on the API 36 emulator with no crash. Not driven by hand under R8: widget, reminders, notifications, sign-in.
 * Store and legal texts in [docs/release/](release/): [privacy policy](release/PRIVACY_POLICY.md), [account deletion](release/ACCOUNT_DELETION.md), [Data safety notes](release/PLAY_DATA_SAFETY.md), [content rating](release/PLAY_CONTENT_RATING.md) and [listing text](release/PLAY_LISTING.md). Placeholders (`[DEVELOPER NAME]`, `[CONTACT EMAIL]`, public URLs) and the points marked "confirm" are the owner's to fill in.
 
-Not started: accessibility pass (drag-handle alternatives, touch targets, font scale), baseline profile and cold-start measurement, store graphics and screenshots, an in-app link to the account-deletion page, the signed AAB with the owner's upload key.
+* Accessibility pass, first round (unit 232, instrumented 175 with 0 failures and 4 self-skipped, lint clean):
+  * items have "Move up" and "Move down" accessibility actions as the alternative to the drag handle (`moveTarget` has 8 unit tests; 2 UI tests drive the real actions);
+  * the widget's quick-add button is a 48 dp target (was 36 dp);
+  * the reminder editor's repeat and weekday chips wrap (`FlowRow`) instead of clipping at large font sizes.
+  * **Not verified:** TalkBack on a device, the system font scale at 200 %, the widget on a real launcher at large text, a hardware keyboard. The two new UI tests were written after the code, so I did not watch them fail first.
+  * **Not done:** a contrast check of the category colours, the 24 h-only time picker, widget row heights at large text.
+
+Not started: baseline profile and cold-start measurement, store graphics and screenshots, an in-app link to the account-deletion page, the signed AAB with the owner's upload key.
