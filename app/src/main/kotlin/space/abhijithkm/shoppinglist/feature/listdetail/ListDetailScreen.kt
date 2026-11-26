@@ -76,7 +76,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -475,7 +477,24 @@ private fun ItemsList(
             items(order, key = { it.id }) { item ->
                 ReorderableItem(reorderState, key = item.id) { isDragging ->
                     val elevation by animateDpAsState(if (isDragging) 6.dp else 0.dp, label = "drag elevation")
-                    Surface(shadowElevation = elevation, color = MaterialTheme.colorScheme.surface) {
+                    // Dragging has no equivalent for TalkBack or a keyboard: offer the same move as two actions.
+                    val moveUpLabel = stringResource(R.string.move_item_up)
+                    val moveDownLabel = stringResource(R.string.move_item_down)
+                    fun moveBy(delta: Int): Boolean {
+                        val target = moveTarget(order.map { it.id }, item.id, delta) ?: return false
+                        actions.onMoveItem(item.id, target.aboveId, target.belowId)
+                        return true
+                    }
+                    Surface(
+                        shadowElevation = elevation,
+                        color = MaterialTheme.colorScheme.surface,
+                        modifier = Modifier.semantics {
+                            customActions = listOf(
+                                CustomAccessibilityAction(moveUpLabel) { moveBy(-1) },
+                                CustomAccessibilityAction(moveDownLabel) { moveBy(+1) },
+                            )
+                        },
+                    ) {
                         SwipeableItemRow(
                             item = item,
                             category = categoryByKey[item.categoryKey],

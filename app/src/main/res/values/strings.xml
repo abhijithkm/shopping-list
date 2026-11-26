@@ -103,6 +103,8 @@
     <string name="mark_bought">Mark %1$s as bought</string>
     <string name="mark_not_bought">Mark %1$s as not bought</string>
     <string name="reorder_item">Reorder %1$s</string>
+    <string name="move_item_up">Move up</string>
+    <string name="move_item_down">Move down</string>
     <string name="search_items">Search items</string>
     <string name="filter_no_match">No items match the filter</string>
     <string name="filter_clear">Clear filters</string>

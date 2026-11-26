@@ -2,6 +2,7 @@ package space.abhijithkm.shoppinglist.feature.reminders
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -144,14 +145,15 @@ fun ReminderSheetContent(
             }
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Wrapping rows: at a large font size the chips move to the next line instead of being clipped.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             RepeatChip(R.string.reminder_repeat_once, repeat == ReminderRepeat.NONE) { repeat = ReminderRepeat.NONE }
             RepeatChip(R.string.reminder_repeat_daily, repeat == ReminderRepeat.DAILY) { repeat = ReminderRepeat.DAILY }
             RepeatChip(R.string.reminder_repeat_weekly, repeat == ReminderRepeat.WEEKLY) { repeat = ReminderRepeat.WEEKLY }
         }
 
         if (repeat == ReminderRepeat.WEEKLY) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 for (index in 0..6) {
                     val label = DayOfWeek.of(index + 1).getDisplayName(TextStyle.SHORT, locale)
                     FilterChip(

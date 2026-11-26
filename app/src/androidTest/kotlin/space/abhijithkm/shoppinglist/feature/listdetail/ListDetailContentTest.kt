@@ -1,5 +1,7 @@
 package space.abhijithkm.shoppinglist.feature.listdetail
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -224,6 +226,36 @@ class ListDetailContentTest { // stateless content tests, no Hilt needed
         // A restored row must come back settled, not still swiped away (which would delete it again).
         composeRule.onNodeWithText("Milk").assertIsDisplayed()
         assertEquals(1, deleteCalls)
+    }
+
+    /** Runs the accessibility action with [label] on the first item row (what TalkBack's actions menu does). */
+    private fun runRowAction(label: String): Boolean {
+        val node = composeRule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).onFirst()
+        val action = node.fetchSemanticsNode().config[SemanticsActions.CustomActions].single { it.label == label }
+        var handled = false
+        composeRule.runOnUiThread { handled = action.action() }
+        composeRule.waitForIdle()
+        return handled
+    }
+
+    @Test
+    fun moveDownIsAnAccessibleAlternativeToDraggingAnItem() {
+        val moves = mutableListOf<Triple<String, String?, String?>>()
+        show(stateOf(), ListDetailActions(onMoveItem = { id, above, below -> moves += Triple(id, above, below) }))
+
+        assertEquals(true, runRowAction(text(R.string.move_item_down)))
+
+        // Milk (a) was first of the open items [Milk, Bread]: it now sits after Bread, with nothing below.
+        assertEquals(listOf(Triple("a", "b", null)), moves)
+    }
+
+    @Test
+    fun theFirstItemOffersNoMoveUp() {
+        val moves = mutableListOf<String>()
+        show(stateOf(), ListDetailActions(onMoveItem = { id, _, _ -> moves += id }))
+
+        assertEquals(false, runRowAction(text(R.string.move_item_up)))
+        assertEquals(emptyList<String>(), moves)
     }
 
     @Test

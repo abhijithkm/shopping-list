@@ -144,7 +144,8 @@ private fun ContentBody(context: Context, model: WidgetModel.Content) {
             provider = ImageProvider(R.drawable.ic_widget_add),
             contentDescription = context.getString(R.string.widget_add),
             colorFilter = ColorFilter.tint(GlanceTheme.colors.primary),
-            modifier = GlanceModifier.size(36.dp).padding(6.dp).clickable(actionStartActivity(quickAdd)),
+            // 48 dp is the minimum touch target; the plus itself stays 24 dp.
+            modifier = GlanceModifier.size(48.dp).padding(12.dp).clickable(actionStartActivity(quickAdd)),
         )
     }
     LazyColumn(modifier = GlanceModifier.fillMaxWidth()) {
