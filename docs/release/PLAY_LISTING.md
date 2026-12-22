@@ -36,7 +36,7 @@ PRIVATE BY DESIGN
 • Your lists live only on this phone and are not backed up, so they do not follow you to a new phone
 • Light and dark themes that follow your phone
 
-Questions or feedback? Write to [CONTACT EMAIL].
+Questions or feedback? Write to meabhijithkm@gmail.com.
 ```
 
 ## What's new (max 500), version 1.0.0
@@ -51,7 +51,8 @@ First release: several shopping lists, items with quantities grouped by category
 |---|---|
 | App category | Productivity (alternative: Lifestyle) |
 | Tags | pick from the console's fixed list, for example To-do lists |
-| Email (public) | `[CONTACT EMAIL]` |
+| Email (public) | `meabhijithkm@gmail.com` |
+| Developer name (public, from the account) | Envisage Systems Inc |
 | Website | optional; the privacy policy page can double as it |
 | Privacy policy | hosted [PRIVACY_POLICY](PRIVACY_POLICY.md) |
 
