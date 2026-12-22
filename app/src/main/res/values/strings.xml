@@ -1,124 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <string name="app_name">Shopping List</string>
 
-    <string name="nav_lists">Lists</string>
-    <string name="nav_categories">Categories</string>
-    <string name="nav_settings">Settings</string>
-
-    <string name="create_list">New list</string>
-    <string name="list_name_label">List name</string>
-    <string name="create">Create</string>
-    <string name="save">Save</string>
-    <string name="undo">Undo</string>
-    <string name="delete">Delete</string>
-    <string name="search">Search</string>
+    <!-- Shared -->
     <string name="back">Back</string>
-    <string name="more_options">More options</string>
-    <string name="close_search">Close search</string>
-    <string name="search_lists">Search lists</string>
-    <string name="sort_recent">Recently updated</string>
-    <string name="sort_name">Name (A to Z)</string>
-    <string name="sort_created">Newest first</string>
-    <string name="show_archived">Archived lists</string>
-    <string name="show_active">Active lists</string>
-    <string name="archived_lists">Archived</string>
-    <string name="edit_list">Edit list</string>
-    <string name="list_options">List options</string>
-    <string name="pin">Pin</string>
-    <string name="unpin">Unpin</string>
-    <string name="archive">Archive</string>
-    <string name="unarchive">Unarchive</string>
-    <string name="list_deleted">List deleted</string>
-    <string name="list_archived">List archived</string>
-    <string name="list_unarchived">List unarchived</string>
-    <string name="lists_no_results">No lists match your search</string>
-    <string name="lists_archived_empty">No archived lists</string>
-    <string name="list_updated">Updated %1$s</string>
-    <string name="list_pinned">Pinned</string>
-    <string name="list_color_label">Color</string>
-    <string name="list_icon_label">Icon</string>
-    <string name="color_none">No color</string>
-    <string name="color_option">Color %1$d</string>
-    <string name="icon_none">No icon</string>
-    <string name="icon_option">Icon %1$s</string>
-
-    <string name="add_item">Add item</string>
-    <string name="quick_add_hint">Add an item, e.g. 2 kg milk</string>
-    <string name="items_empty_title">Nothing here yet</string>
-    <string name="items_empty_body">Type an item below to add it. Try \"2 kg milk\".</string>
-    <string name="all_done_title">All done!</string>
-    <string name="all_done_body">Everything on this list is bought.</string>
-    <string name="progress_summary" tools:ignore="PluralsCandidate">%1$d of %2$d bought</string>
-    <string name="completed_section">Completed (%1$d)</string>
-    <string name="uncategorised">Uncategorised</string>
-    <string name="item_deleted">Item deleted</string>
-    <plurals name="completed_cleared">
-        <item quantity="one">%d completed item cleared</item>
-        <item quantity="other">%d completed items cleared</item>
-    </plurals>
-    <string name="mark_bought">Mark %1$s as bought</string>
-    <string name="mark_not_bought">Mark %1$s as not bought</string>
-    <string name="reorder_item">Reorder %1$s</string>
-    <string name="search_items">Search items</string>
-    <string name="filter_no_match">No items match the filter</string>
-    <string name="filter_clear">Clear filters</string>
-    <string name="show_completed_items">Show completed items</string>
-    <string name="hide_completed_items">Hide completed items</string>
-    <string name="group_by_category">Group by category</string>
-    <string name="ungroup_items">Don\'t group items</string>
-    <string name="clear_completed">Clear completed</string>
-    <string name="archive_list">Archive list</string>
-    <string name="item_name">Item name</string>
-    <string name="item_quantity">Quantity</string>
-    <string name="item_unit">Unit</string>
-    <string name="item_category">Category</string>
-    <string name="category_none">None</string>
-    <string name="item_tags">Tags</string>
-    <string name="tag_new">New tag</string>
-    <string name="tag_add">Add tag</string>
-    <string name="item_notes">Notes</string>
-    <string name="quantity_invalid">Enter a number above 0</string>
     <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="create">Create</string>
+    <string name="delete">Delete</string>
+    <string name="rename">Rename</string>
+    <string name="undo">Undo</string>
+    <string name="more_options">More options</string>
+    <string name="error_name_empty">Enter a name</string>
+    <string name="error_name_too_long">That name is too long</string>
+    <string name="error_name_taken">That name is already used</string>
+
+    <!-- Default categories, copied into the database the first time the app starts -->
+    <string name="cat_fruit_veg">Fruit &amp; vegetables</string>
+    <string name="cat_dairy">Dairy &amp; eggs</string>
+    <string name="cat_meat">Meat &amp; fish</string>
+    <string name="cat_bakery">Bakery</string>
+    <string name="cat_pantry">Pantry</string>
+    <string name="cat_frozen">Frozen</string>
+    <string name="cat_drinks">Drinks</string>
+    <string name="cat_snacks">Snacks</string>
+    <string name="cat_household">Household</string>
+    <string name="cat_personal">Personal care</string>
+    <string name="cat_other">Other</string>
+
+    <!-- Lists screen -->
+    <string name="lists_title">My lists</string>
     <string name="lists_empty_title">No lists yet</string>
-    <string name="lists_empty_body">Create your first list and start adding items. No account needed.</string>
+    <string name="lists_empty_body">Tap + to make your first shopping list.</string>
+    <string name="new_list">New list</string>
+    <string name="rename_list">Rename list</string>
+    <string name="list_name_label">List name</string>
+    <string name="list_deleted">List deleted</string>
     <string name="list_no_items">No items yet</string>
-    <!-- Two numbers ("2 of 6"), so a plural form does not apply. -->
-    <string name="list_progress" tools:ignore="PluralsCandidate">%1$d of %2$d done</string>
+    <plurals name="list_items_left">
+        <item quantity="one">%1$d item left</item>
+        <item quantity="other">%1$d items left</item>
+    </plurals>
+    <plurals name="list_items_all_done">
+        <item quantity="one">%1$d item, all done</item>
+        <item quantity="other">%1$d items, all done</item>
+    </plurals>
 
-    <string name="categories_intro">Rename or recolor any category, or add your own. Categories are optional on every item.</string>
-    <string name="category_new">New category</string>
-    <string name="category_edit">Edit category</string>
+    <!-- List screen -->
+    <string name="add_item_label">Add an item</string>
+    <string name="quantity_label">Qty</string>
+    <string name="add_item_button">Add item</string>
+    <string name="detail_empty_title">Nothing on this list</string>
+    <string name="detail_empty_body">Pick a category, type an item and tap +.</string>
+    <plurals name="detail_left">
+        <item quantity="one">%1$d left</item>
+        <item quantity="other">%1$d left</item>
+    </plurals>
+    <string name="detail_all_done">All done</string>
+    <string name="edit_item">Edit item</string>
+    <string name="edit_item_named">Edit %1$s</string>
+    <string name="item_name_label">Item name</string>
+    <string name="category_label">Category</string>
+    <string name="item_deleted">Item deleted</string>
+    <string name="checked_items_removed">Checked items removed</string>
+    <string name="uncheck_all">Uncheck all</string>
+    <string name="remove_checked">Remove checked items</string>
+
+    <!-- Categories screen -->
+    <string name="categories">Categories</string>
+    <string name="new_category">New category</string>
+    <string name="rename_category">Rename category</string>
     <string name="category_name_label">Category name</string>
-    <string name="category_customized">Customized</string>
-    <string name="category_reset">Reset to default</string>
-    <string name="category_delete">Delete category</string>
-    <string name="category_delete_note">Items in this category become uncategorised.</string>
-    <string name="tags_section">Tags</string>
-    <string name="tag_edit">Edit tag</string>
-    <string name="tag_name_label">Tag name</string>
-    <string name="tag_delete">Delete tag</string>
-    <string name="tag_delete_note">Removes the tag from every item.</string>
-    <string name="tag_exists">A tag with that name already exists</string>
-    <string name="tags_empty">No tags yet. Create tags while editing an item.</string>
-    <string name="category_vegetables">Vegetables</string>
-    <string name="category_fruits">Fruits</string>
-    <string name="category_dairy">Dairy</string>
-    <string name="category_meat_fish">Meat &amp; Fish</string>
-    <string name="category_bakery">Bakery</string>
-    <string name="category_groceries">Groceries</string>
-    <string name="category_beverages">Beverages</string>
-    <string name="category_household">Household</string>
-    <string name="category_personal_care">Personal Care</string>
-    <string name="category_medicines">Medicines</string>
-    <string name="category_others">Others</string>
-
-    <string name="settings_theme">Theme</string>
-    <string name="theme_system">System default</string>
-    <string name="theme_light">Light</string>
-    <string name="theme_dark">Dark</string>
-    <string name="settings_show_completed">Show completed items</string>
-    <string name="settings_show_completed_summary">Bought items stay visible in a separate section</string>
-    <string name="settings_about">About</string>
-    <string name="settings_version">Version %1$s</string>
+    <string name="rename_category_named">Rename %1$s</string>
+    <string name="delete_category_named">Delete %1$s</string>
+    <string name="delete_category_title">Delete category?</string>
+    <string name="delete_category_body">Items in %1$s move to %2$s.</string>
 </resources>

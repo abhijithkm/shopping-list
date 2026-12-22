@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No permissions yet: Phase 2 (guest lists) is fully local. INTERNET arrives with Phase 3. -->
+    <!-- Fully offline: no permissions. Lists live in a local database on the device. -->
 
     <application
         android:name=".ShoppingListApp"
