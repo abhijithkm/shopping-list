@@ -1,266 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <string name="app_name">Shopping List</string>
-    <string name="list_not_available">That list is not available any more</string>
-    <string name="channel_reminders">Reminders</string>
-    <string name="channel_shopping_mode">Shopping mode</string>
-    <string name="shopping_mode_title">%1$s: %2$d of %3$d left</string>
-    <string name="shopping_mode_more">+%1$d more</string>
-    <string name="open_list">Open list</string>
-    <string name="mark_all_done">Mark all done</string>
-    <plurals name="reminder_items_left">
-        <item quantity="one">%d item left</item>
-        <item quantity="other">%d items left</item>
-    </plurals>
-    <string name="reminder_menu">Reminder</string>
-    <string name="shopping_mode_turn_on">Turn on shopping mode</string>
-    <string name="shopping_mode_turn_off">Turn off shopping mode</string>
-    <string name="reminder_title">Reminder</string>
-    <string name="reminder_repeat_once">Once</string>
-    <string name="reminder_repeat_daily">Daily</string>
-    <string name="reminder_repeat_weekly">Weekly</string>
-    <string name="reminder_date">Date</string>
-    <string name="reminder_time">Time</string>
-    <string name="reminder_only_if_items">Only if items are left</string>
-    <string name="reminder_turn_off">Turn off reminder</string>
-    <string name="reminder_notifications_off">Notifications are off, so this reminder will not show.</string>
-    <string name="reminder_open_settings">Open settings</string>
-    <string name="shopping_mode_notifications_off">Notifications are off, so the shopping-mode notification will not show.</string>
-    <string name="settings_notifications">Notifications</string>
-    <string name="settings_reminders">Reminders</string>
-    <string name="settings_reminders_summary">Timed reminders for your lists</string>
-    <string name="settings_shopping_mode">Shopping mode</string>
-    <string name="settings_shopping_mode_summary">An ongoing notification while you shop</string>
-    <string name="settings_notifications_off">Notifications are off for this app. Tap to open settings.</string>
-    <string name="widget_description">Check off and add items from one of your lists</string>
-    <string name="widget_not_available">This list is not available any more. Tap to choose another.</string>
-    <string name="widget_not_configured">Tap to choose a list</string>
-    <string name="widget_progress">%1$d of %2$d left</string>
-    <string name="widget_all_done">All done</string>
-    <string name="widget_no_items">No items yet</string>
-    <string name="widget_add">Add item</string>
-    <string name="widget_config_title">Choose a list</string>
-    <string name="widget_config_empty">Create a list in the app first, then add the widget again.</string>
-    <string name="quick_add_title">Add item</string>
-    <string name="quick_add_confirm">Add</string>
-    <string name="quick_add_cancel">Cancel</string>
 
-    <string name="nav_lists">Lists</string>
-    <string name="nav_categories">Categories</string>
-    <string name="nav_settings">Settings</string>
-
-    <string name="create_list">New list</string>
-    <string name="list_name_label">List name</string>
-    <string name="create">Create</string>
-    <string name="save">Save</string>
-    <string name="undo">Undo</string>
-    <string name="delete">Delete</string>
-    <string name="search">Search</string>
+    <!-- Shared -->
     <string name="back">Back</string>
-    <string name="more_options">More options</string>
-    <string name="close_search">Close search</string>
-    <string name="search_lists">Search lists</string>
-    <string name="sort_recent">Recently updated</string>
-    <string name="sort_name">Name (A to Z)</string>
-    <string name="sort_created">Newest first</string>
-    <string name="show_archived">Archived lists</string>
-    <string name="show_active">Active lists</string>
-    <string name="archived_lists">Archived</string>
-    <string name="edit_list">Edit list</string>
-    <string name="list_options">List options</string>
-    <string name="pin">Pin</string>
-    <string name="unpin">Unpin</string>
-    <string name="archive">Archive</string>
-    <string name="unarchive">Unarchive</string>
-    <string name="list_deleted">List deleted</string>
-    <string name="list_archived">List archived</string>
-    <string name="list_unarchived">List unarchived</string>
-    <string name="lists_no_results">No lists match your search</string>
-    <string name="lists_archived_empty">No archived lists</string>
-    <string name="list_updated">Updated %1$s</string>
-    <string name="list_pinned">Pinned</string>
-    <string name="list_color_label">Color</string>
-    <string name="list_icon_label">Icon</string>
-    <string name="color_none">No color</string>
-    <string name="color_option">Color %1$d</string>
-    <string name="icon_none">No icon</string>
-    <string name="icon_option">Icon %1$s</string>
-
-    <string name="add_item">Add item</string>
-    <string name="quick_add_hint">Add an item, e.g. 2 kg milk</string>
-    <string name="items_empty_title">Nothing here yet</string>
-    <string name="items_empty_body">Type an item below to add it. Try \"2 kg milk\".</string>
-    <string name="all_done_title">All done!</string>
-    <string name="all_done_body">Everything on this list is bought.</string>
-    <string name="progress_summary" tools:ignore="PluralsCandidate">%1$d of %2$d bought</string>
-    <string name="completed_section">Completed (%1$d)</string>
-    <string name="uncategorised">Uncategorised</string>
-    <string name="item_deleted">Item deleted</string>
-    <plurals name="completed_cleared">
-        <item quantity="one">%d completed item cleared</item>
-        <item quantity="other">%d completed items cleared</item>
-    </plurals>
-    <string name="mark_bought">Mark %1$s as bought</string>
-    <string name="mark_not_bought">Mark %1$s as not bought</string>
-    <string name="reorder_item">Reorder %1$s</string>
-    <string name="move_item_up">Move up</string>
-    <string name="move_item_down">Move down</string>
-    <string name="search_items">Search items</string>
-    <string name="filter_no_match">No items match the filter</string>
-    <string name="filter_clear">Clear filters</string>
-    <string name="show_completed_items">Show completed items</string>
-    <string name="hide_completed_items">Hide completed items</string>
-    <string name="group_by_category">Group by category</string>
-    <string name="ungroup_items">Don\'t group items</string>
-    <string name="clear_completed">Clear completed</string>
-    <string name="archive_list">Archive list</string>
-    <string name="item_name">Item name</string>
-    <string name="item_quantity">Quantity</string>
-    <string name="item_unit">Unit</string>
-    <string name="item_category">Category</string>
-    <string name="category_none">None</string>
-    <string name="item_tags">Tags</string>
-    <string name="tag_new">New tag</string>
-    <string name="tag_add">Add tag</string>
-    <string name="item_notes">Notes</string>
-    <string name="quantity_invalid">Enter a number above 0</string>
     <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="create">Create</string>
+    <string name="delete">Delete</string>
+    <string name="rename">Rename</string>
+    <string name="undo">Undo</string>
+    <string name="more_options">More options</string>
+    <string name="error_name_empty">Enter a name</string>
+    <string name="error_name_too_long">That name is too long</string>
+    <string name="error_name_taken">That name is already used</string>
+
+    <!-- Default categories, copied into the database the first time the app starts -->
+    <string name="cat_fruit_veg">Fruit &amp; vegetables</string>
+    <string name="cat_dairy">Dairy &amp; eggs</string>
+    <string name="cat_meat">Meat &amp; fish</string>
+    <string name="cat_bakery">Bakery</string>
+    <string name="cat_pantry">Pantry</string>
+    <string name="cat_frozen">Frozen</string>
+    <string name="cat_drinks">Drinks</string>
+    <string name="cat_snacks">Snacks</string>
+    <string name="cat_household">Household</string>
+    <string name="cat_personal">Personal care</string>
+    <string name="cat_other">Other</string>
+
+    <!-- Lists screen -->
+    <string name="lists_title">My lists</string>
     <string name="lists_empty_title">No lists yet</string>
-    <string name="lists_empty_body">Create your first list and start adding items. No account needed.</string>
+    <string name="lists_empty_body">Tap + to make your first shopping list.</string>
+    <string name="new_list">New list</string>
+    <string name="rename_list">Rename list</string>
+    <string name="list_name_label">List name</string>
+    <string name="list_deleted">List deleted</string>
     <string name="list_no_items">No items yet</string>
-    <!-- Two numbers ("2 of 6"), so a plural form does not apply. -->
-    <string name="list_progress" tools:ignore="PluralsCandidate">%1$d of %2$d done</string>
+    <plurals name="list_items_left">
+        <item quantity="one">%1$d item left</item>
+        <item quantity="other">%1$d items left</item>
+    </plurals>
+    <plurals name="list_items_all_done">
+        <item quantity="one">%1$d item, all done</item>
+        <item quantity="other">%1$d items, all done</item>
+    </plurals>
 
-    <string name="categories_intro">Rename or recolor any category, or add your own. Categories are optional on every item.</string>
-    <string name="category_new">New category</string>
-    <string name="category_edit">Edit category</string>
+    <!-- List screen -->
+    <string name="add_item_label">Add an item</string>
+    <string name="quantity_label">Qty</string>
+    <string name="add_item_button">Add item</string>
+    <string name="detail_empty_title">Nothing on this list</string>
+    <string name="detail_empty_body">Pick a category, type an item and tap +.</string>
+    <plurals name="detail_left">
+        <item quantity="one">%1$d left</item>
+        <item quantity="other">%1$d left</item>
+    </plurals>
+    <string name="detail_all_done">All done</string>
+    <string name="edit_item">Edit item</string>
+    <string name="edit_item_named">Edit %1$s</string>
+    <string name="item_name_label">Item name</string>
+    <string name="category_label">Category</string>
+    <string name="item_deleted">Item deleted</string>
+    <string name="checked_items_removed">Checked items removed</string>
+    <string name="uncheck_all">Uncheck all</string>
+    <string name="remove_checked">Remove checked items</string>
+
+    <!-- Categories screen -->
+    <string name="categories">Categories</string>
+    <string name="new_category">New category</string>
+    <string name="rename_category">Rename category</string>
     <string name="category_name_label">Category name</string>
-    <string name="category_customized">Customized</string>
-    <string name="category_reset">Reset to default</string>
-    <string name="category_delete">Delete category</string>
-    <string name="category_delete_note">Items in this category become uncategorised.</string>
-    <string name="tags_section">Tags</string>
-    <string name="tag_edit">Edit tag</string>
-    <string name="tag_name_label">Tag name</string>
-    <string name="tag_delete">Delete tag</string>
-    <string name="tag_delete_note">Removes the tag from every item.</string>
-    <string name="tag_exists">A tag with that name already exists</string>
-    <string name="tags_empty">No tags yet. Create tags while editing an item.</string>
-    <string name="category_vegetables">Vegetables</string>
-    <string name="category_fruits">Fruits</string>
-    <string name="category_dairy">Dairy</string>
-    <string name="category_meat_fish">Meat &amp; Fish</string>
-    <string name="category_bakery">Bakery</string>
-    <string name="category_groceries">Groceries</string>
-    <string name="category_beverages">Beverages</string>
-    <string name="category_household">Household</string>
-    <string name="category_personal_care">Personal Care</string>
-    <string name="category_medicines">Medicines</string>
-    <string name="category_others">Others</string>
-
-    <string name="settings_theme">Theme</string>
-    <string name="theme_system">System default</string>
-    <string name="theme_light">Light</string>
-    <string name="theme_dark">Dark</string>
-    <string name="settings_show_completed">Show completed items</string>
-    <string name="settings_show_completed_summary">Bought items stay visible in a separate section</string>
-    <string name="settings_about">About</string>
-    <string name="settings_version">Version %1$s</string>
-
-    <!-- Account, sync and migration (Phase 3) -->
-    <string name="account_title">Account</string>
-    <string name="account_signed_out_summary">Your lists are stored only on this device. Sign in to back them up and keep them in sync across devices.</string>
-    <string name="account_sign_in_button">Sign in or create account</string>
-    <string name="account_needs_sign_in">Please sign in again as %1$s. Your lists are safe on this device and sync after you sign in.</string>
-    <string name="account_sign_in_again">Sign in again</string>
-    <string name="account_signed_in_as">Signed in as %1$s</string>
-    <string name="account_sync_now">Sync now</string>
-    <string name="account_sign_out">Sign out</string>
-    <string name="account_retry">Retry</string>
-    <string name="account_dismiss">Dismiss</string>
-    <string name="account_move_action">Move to account</string>
-    <string name="account_sign_out_title">Sign out?</string>
-    <string name="account_sign_out_body">Your lists stay on this device. They stop syncing until you sign in again.</string>
-    <string name="sync_up_to_date">Up to date</string>
-    <string name="sync_never">Not synced yet</string>
-    <string name="sync_syncing">Syncing…</string>
-    <string name="sync_last">Last synced %1$s</string>
-    <string name="sync_signed_out">Not signed in</string>
-    <string name="sync_needs_sign_in">Sign in again to continue syncing</string>
-    <string name="sync_problem_offline">Couldn\'t sync: no connection. It will be tried again automatically.</string>
-    <string name="sync_problem_server">The server is not available right now. It will be tried again automatically.</string>
-    <string name="sync_problem_rate">Too many requests. It will be tried again shortly.</string>
-    <string name="sync_problem_sign_in">Sign in again to continue syncing.</string>
-    <string name="sync_problem_unknown">Couldn\'t finish syncing. It will be tried again automatically.</string>
-    <plurals name="sync_pending">
-        <item quantity="one">%d change is waiting to sync</item>
-        <item quantity="other">%d changes are waiting to sync</item>
-    </plurals>
-    <plurals name="sync_failed">
-        <item quantity="one">%d change could not be synced</item>
-        <item quantity="other">%d changes could not be synced</item>
-    </plurals>
-    <plurals name="sync_conflicts">
-        <item quantity="one">The last sync merged %d conflicting edit. Your version was kept.</item>
-        <item quantity="other">The last sync merged %d conflicting edits. Your versions were kept.</item>
-    </plurals>
-    <plurals name="account_guest_lists">
-        <item quantity="one">%d list is only on this device</item>
-        <item quantity="other">%d lists are only on this device</item>
-    </plurals>
-    <plurals name="account_signed_out_unsynced">
-        <item quantity="one">Signed out. %d change had not synced and stays only on this device.</item>
-        <item quantity="other">Signed out. %d changes had not synced and stay only on this device.</item>
-    </plurals>
-    <string name="account_signed_out_done">Signed out. Your lists are still on this device.</string>
-
-    <string name="auth_title_sign_in">Sign in</string>
-    <string name="auth_title_create">Create account</string>
-    <string name="auth_title_forgot">Reset password</string>
-    <string name="auth_email">Email</string>
-    <string name="auth_password">Password</string>
-    <string name="auth_display_name">Your name (optional)</string>
-    <string name="auth_show_password">Show</string>
-    <string name="auth_hide_password">Hide</string>
-    <string name="auth_submit_sign_in">Sign in</string>
-    <string name="auth_submit_create">Create account</string>
-    <string name="auth_submit_forgot">Send reset link</string>
-    <string name="auth_forgot">Forgot password?</string>
-    <string name="auth_to_create">Create an account</string>
-    <string name="auth_to_sign_in">I already have an account</string>
-    <string name="auth_cancel">Not now</string>
-    <string name="auth_privacy">Your email address is used only to sign you in. You can keep using the app without an account.</string>
-    <string name="auth_error_email">Enter a valid email address.</string>
-    <string name="auth_error_password">Enter your password.</string>
-    <string name="auth_error_network">Can\'t reach the server. Check your connection and try again.</string>
-    <string name="auth_error_unverified">Please confirm your email address first, then sign in.</string>
-    <string name="auth_error_reset_unavailable">Password reset is not set up for this app yet.</string>
-    <string name="auth_notice_registered">Account created. Check your email to confirm the address, then sign in.</string>
-    <string name="auth_notice_reset">If that address has an account, a reset link is on its way.</string>
-
-    <string name="migrate_title">Move your lists to your account</string>
-    <string name="migrate_checking">Checking your account…</string>
-    <string name="migrate_summary">These lists are only on this device. Moving a list uploads it to your account. Nothing is removed from this device.</string>
-    <string name="migrate_clash">Your account already has a list with this name.</string>
-    <string name="migrate_not_now">Not now</string>
-    <string name="migrate_running">Moving your lists…</string>
-    <string name="migrate_done_title">Done</string>
-    <string name="migrate_done_queued">The lists are saved in your account on this device and upload as soon as the connection allows.</string>
-    <string name="migrate_close">Close</string>
-    <plurals name="migrate_items">
-        <item quantity="one">%d item</item>
-        <item quantity="other">%d items</item>
-    </plurals>
-    <plurals name="migrate_confirm">
-        <item quantity="one">Move %d list</item>
-        <item quantity="other">Move %d lists</item>
-    </plurals>
-    <plurals name="migrate_vocabulary">
-        <item quantity="one">Also move my custom categories and tags (%d)</item>
-        <item quantity="other">Also move my custom categories and tags (%d)</item>
-    </plurals>
-    <plurals name="migrate_done_body">
-        <item quantity="one">%d list was moved to your account.</item>
-        <item quantity="other">%d lists were moved to your account.</item>
-    </plurals>
+    <string name="rename_category_named">Rename %1$s</string>
+    <string name="delete_category_named">Delete %1$s</string>
+    <string name="delete_category_title">Delete category?</string>
+    <string name="delete_category_body">Items in %1$s move to %2$s.</string>
 </resources>

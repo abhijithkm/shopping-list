@@ -1,78 +1,75 @@
 # Shopping List
 
-A native Android shopping-list app: create a list, add items, tick them off. It is **offline-first** and works with **no account**. Signing in (optional) syncs lists across devices. A home-screen widget, per-list timed reminders and an ongoing "Shopping mode" notification work on the device without a network. Shared lists are parked for a later version. The only backend is the owner's own AppHub, with the database built **in the cloud only**.
+A simple, offline shopping list app for Android. No account, no network, no permissions.
 
-Stack: Kotlin, Jetpack Compose (Material 3), Room (source of truth), Hilt, DataStore, Retrofit/OkHttp with kotlinx.serialization, WorkManager, Glance widget.
+## What it does
 
-## Status
+- Keep several named shopping lists.
+- Add items with an optional quantity. Items are grouped under category headers.
+- Pick a category for each item. Eleven built-in categories ship with the app (Fruit & vegetables, Dairy & eggs, Meat & fish, Bakery, Pantry, Frozen, Drinks, Snacks, Household, Personal care, Other). You can add, rename and delete categories.
+- Tick items off. Ticked items drop below the open ones in their category.
+- Edit or delete an item. Swipe an item left to delete it; Undo brings it back.
+- Rename or delete a list (Undo restores a deleted list with its items). Uncheck all, or remove all ticked items, from the list menu.
+- Deleting a category moves its items to "Other". "Other" itself cannot be deleted.
 
-Phases 0 (audit), 1 (Android foundation), 2 (guest lists, all offline) and 3 (AppHub sign-in, sync and guest-to-account migration) are implemented. Phase 3 is verified against fake AppHub servers (an in-memory one in the tests and a faithful Node one for the emulator) and against the real cloud dev app `shoppinglistdev` (created 2026-11-16; schema, config and the checks are in the ledger in [backend/apphub/README.md](backend/apphub/README.md)). The production app `shoppinglist` has not been created. Phase 5 (widget, timed reminders, shopping mode) is implemented on `feature/phase-5-widgets-reminders` and was run by hand on an Android 16 emulator; Phase 4 (sharing) is parked; Phase 6 (QA, release build) is next. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for exactly what was verified and what was not.
+All data stays on the device in a Room (SQLite) database. Backups and device transfer are switched off, so nothing leaves the phone.
 
-## Requirements
+Not in this version: sharing, sync, accounts, widgets, reminders. They are planned as later options.
 
-- JDK 17 or newer in `JAVA_HOME` (Gradle uses it; the `java` on `PATH` may be older).
-- Android SDK with platform 37 (`compileSdk`), `ANDROID_HOME` set.
-- Windows: run Gradle from PowerShell or cmd. In Git Bash on the development machine the Gradle daemon failed with "Unable to establish loopback connection".
+## Build and run
 
-## Build and test
-
-```powershell
-.\gradlew.bat assembleDebug
-.\gradlew.bat testDebugUnitTest
-.\gradlew.bat lintDebug
-.\gradlew.bat connectedDebugAndroidTest   # needs an emulator or a device
-```
-
-## Running against the fake AppHub
-
-Debug builds talk to `http://10.0.2.2:8787/` (the host machine as seen from the Android emulator; the fake serves `/{app}/...` with no `/apphub` prefix, which only the cloud server has), app `shoppinglistdev`. Start the fake server on the host first; it needs only Node 18 or newer and has no dependencies:
+Requirements: JDK 17 or newer and the Android SDK (compile SDK 37). Gradle comes from the wrapper.
 
 ```powershell
-node backend/apphub/fake-server/server.mjs --port 8787
-node backend/apphub/fake-server/smoke.mjs        # its own self-test
+.\gradlew.bat installDebug
 ```
 
-Point a debug build somewhere else with `-PSL_APPHUB_BASE_URL=... -PSL_APPHUB_APP=...`. Release builds use the cloud AppHub over HTTPS only.
+`minSdk` is 24, `targetSdk` is 36. Package: `space.abhijithkm.shoppinglist`.
 
-## Release signing
+## Tests
 
-Release builds are refused unless all four Gradle properties are set, so an unsigned or debug-signed release can never be produced by accident. Put them in `~/.gradle/gradle.properties` (never in this repository):
-
+```powershell
+.\gradlew.bat testDebugUnitTest          # fast, on the JVM
+.\gradlew.bat lintDebug                  # Android lint
+.\gradlew.bat connectedDebugAndroidTest  # needs an emulator or phone
 ```
-SL_UPLOAD_STORE_FILE=...
+
+- Unit tests cover name validation and category grouping.
+- Device tests cover the repository on an in-memory Room database and the main screens with Compose UI tests.
+- `connectedDebugAndroidTest` uninstalls the app when it finishes; run `installDebug` again afterwards.
+
+## Release build
+
+A release build is signed with an upload key that is never stored in the repository. Pass it as Gradle properties, for example in `~/.gradle/gradle.properties`:
+
+```properties
+SL_UPLOAD_STORE_FILE=C:/path/to/upload.jks
 SL_UPLOAD_STORE_PASSWORD=...
 SL_UPLOAD_KEY_ALIAS=...
 SL_UPLOAD_KEY_PASSWORD=...
 ```
 
-## Layout
+Then:
+
+```powershell
+.\gradlew.bat bundleRelease
+```
+
+The build refuses to make a release without these properties. R8 shrinking is on. Uploading to Google Play is a manual step.
+
+## Code layout
 
 ```
 app/src/main/kotlin/space/abhijithkm/shoppinglist/
-  core/      model types, small utilities
-  data/      local (Room), repository (UI-facing Room + settings),
-             remote (AppHub client), session (tokens), sync (engine, merge, migration, WorkManager)
-  di/        Hilt modules
-  feature/   lists, categories, settings, account (one package per screen)
-  ui/        theme and navigation shell
-app/schemas/ exported Room schema JSON (committed)
-backend/apphub/  the cloud app's definition (schema.sql, config) and the fake AppHub server; NOT applied anywhere
-docs/        audit, architecture, AppHub feasibility and integration, sync strategy, plan, status
+  data/      Room entities, DAO, database, ShoppingRepository
+  domain/    name validation and grouping rules (plain Kotlin, unit tested)
+  ui/        Compose screens and ViewModels: lists, list detail, categories, theme
 ```
 
-## Documentation
+The architecture is MVVM with a hand-built ViewModel factory (`ui/AppViewModelProvider.kt`). There is no dependency-injection framework.
 
-- [Project audit](docs/PROJECT_AUDIT.md)
-- [AppHub feasibility](docs/APPHUB_FEASIBILITY.md)
-- [Architecture proposal](docs/ARCHITECTURE_PROPOSAL.md)
-- [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
-- [Implementation status](docs/IMPLEMENTATION_STATUS.md)
-- [AppHub integration](docs/APPHUB_INTEGRATION.md)
-- [Sync strategy](docs/SYNC_STRATEGY.md)
-- [Local database schema](docs/DATABASE_SCHEMA.md)
-- [Testing](docs/TESTING.md)
-- [Changelog](CHANGELOG.md)
+The Room schema is exported to `app/schemas/`. Commit the new JSON whenever the database version changes.
 
-## Privacy and secrets
+## History
 
-This repository is public. It must never contain keystores, passwords, tokens, API keys or test-account credentials.
+The earlier version of this app had accounts, cloud sync, a widget and reminders. That work is kept on the local branch `feature/phase-6-release` and on the older `feature/phase-*` branches. This version is a fresh start with the same package name.
