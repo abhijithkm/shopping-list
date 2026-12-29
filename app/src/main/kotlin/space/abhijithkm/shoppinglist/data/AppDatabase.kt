@@ -2,6 +2,7 @@ package space.abhijithkm.shoppinglist.data
 
 import android.content.Context
 import androidx.annotation.StringRes
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -10,7 +11,9 @@ import space.abhijithkm.shoppinglist.R
 
 @Database(
     entities = [ShoppingList::class, Category::class, Item::class],
-    version = 1,
+    version = 2,
+    // 2 added shopping_lists.priority. It has a default, so Room writes the migration itself.
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dao(): ShoppingDao

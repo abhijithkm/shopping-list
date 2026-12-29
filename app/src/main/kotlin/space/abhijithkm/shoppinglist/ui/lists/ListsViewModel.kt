@@ -38,6 +38,8 @@ class ListsViewModel(private val repository: ShoppingRepository) : ViewModel() {
             }
         }
 
+    suspend fun setPriority(id: Long, priority: Boolean) = repository.setPriority(id, priority)
+
     suspend fun deleteList(id: Long): DeletedList? = repository.deleteList(id)
 
     suspend fun restoreList(deleted: DeletedList) = repository.restoreList(deleted)

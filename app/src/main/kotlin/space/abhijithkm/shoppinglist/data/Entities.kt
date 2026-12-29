@@ -15,6 +15,8 @@ data class ShoppingList(
     val name: String,
     /** Creation time, epoch milliseconds. */
     val createdAt: Long,
+    /** Sorts first, and is pinned as a notification while it has open items. */
+    @ColumnInfo(defaultValue = "0") val priority: Boolean = false,
 )
 
 @Entity(tableName = "categories", indices = [Index(value = ["name"], unique = true)])
@@ -63,4 +65,15 @@ data class ListSummary(
     val name: String,
     val totalCount: Int,
     val openCount: Int,
+    val priority: Boolean = false,
+)
+
+/** One open item of a priority list, as the pinned notification needs it. */
+data class PinnedRow(
+    val listId: Long,
+    val listName: String,
+    /** All items of the list, ticked or not. */
+    val totalCount: Int,
+    val itemName: String,
+    val quantity: String,
 )

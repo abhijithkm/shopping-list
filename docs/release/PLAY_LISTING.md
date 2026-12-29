@@ -1,6 +1,6 @@
 # Google Play: store listing text
 
-Texts for Play Console (Grow, Store presence, Main store listing). Everything below describes what version 1.0.0 does today: an offline app with several lists, categories, no account. Accounts, sync, sharing, widgets and reminders are **not** in this version and are not mentioned. Character limits are Play's; the counts below were measured.
+Texts for Play Console (Grow, Store presence, Main store listing). Everything below describes what version 1.1.0 does today: an offline app with several lists, categories, priority lists with a pinned notification, no account. Accounts, sync, sharing, widgets and reminders are **not** in this version and are not mentioned. Character limits are Play's; the counts below were measured.
 
 ## App name (max 30)
 
@@ -26,6 +26,11 @@ ITEMS GROUPED BY CATEGORY
 • Swipe an item to delete it, or tap the pencil to change its name, quantity or category
 • Uncheck everything for next week in one tap, or clear all ticked items and tap Undo if you slip
 
+PRIORITY LISTS
+• Mark a list as priority from its menu: it moves to the top and stays in your notification shade, showing how many items are left and the first few, until everything is ticked
+• Tap the notification to open that list; it comes back if you swipe it away while items are still left, and after you restart your phone
+• Android asks once to allow notifications; if you say no, everything else works the same
+
 YOUR OWN CATEGORIES
 • Add categories that fit how you shop, rename them, or delete the ones you never use
 • A deleted category never loses items: they move to Other
@@ -39,11 +44,13 @@ PRIVATE BY DESIGN
 Questions or feedback? Write to meabhijithkm@gmail.com.
 ```
 
-## What's new (max 500), version 1.0.0
+## What's new (max 500), version 1.1.0
 
 ```
-First release: several shopping lists, items with quantities grouped by category, your own categories, swipe to delete with Undo. Works offline with no account.
+New: priority lists. Mark a list as priority and it moves to the top and stays in your notification shade, with what is left to buy, until you have ticked everything. Tap it to open the list. Android asks once to allow notifications.
 ```
+
+Version 1.0.0 (first release): several shopping lists, items with quantities grouped by category, your own categories, swipe to delete with Undo. Works offline with no account.
 
 ## Categories and contact
 
@@ -74,7 +81,7 @@ Play needs a public URL. Fill in the placeholders first, then either:
 
 ## Release settings reminders (owner, Play Console)
 
-* App signing: enrol in Play App Signing and upload `app-release.aab` (built and checked 2026-12-22, version code 1), signed with your upload key (kept outside the repository, credentials never committed). The next upload needs a higher version code.
+* App signing: enrol in Play App Signing and upload `app-release.aab` (built and checked 2026-12-22, version code 1), signed with your upload key (kept outside the repository, credentials never committed). Version 1.0.0 was code 1; version 1.1.0 is code 2, and every later upload needs a higher one.
 * Pricing: free. Countries: your choice; the app needs no restriction.
 * Release the first build to **internal testing** (no review wait) before production. A new personal developer account may also need a **closed test with at least 12 testers for 14 days** before it can publish to production; check the current rule in the console.
 * Production happens only after you press **Send for review** and then **Start rollout**.
