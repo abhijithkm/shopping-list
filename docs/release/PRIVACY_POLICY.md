@@ -1,12 +1,12 @@
 # Privacy policy: Shopping List
 
-Effective date: 22 December 2026
+Effective date: 29 December 2026
 
 Shopping List ("the app") is published by Envisage Systems Inc ("we", "us"). This page says what the app does with your information. The short version: the app works entirely on your phone. It has no account and no internet access, and it collects nothing about you.
 
 ## 1. What the app stores
 
-* Your shopping lists, the items in them (name, an optional quantity, whether ticked) and your categories (the built-in ones and any you add).
+* Your shopping lists, whether you marked a list as priority, the items in them (name, an optional quantity, whether ticked) and your categories (the built-in ones and any you add).
 * All of it is stored **only on your phone**, in the app's private storage.
 * None of it is sent to us or to anyone else. We cannot see your lists.
 
@@ -23,16 +23,23 @@ Android's cloud backup and phone-to-phone transfer are switched off for this app
 * No advertising, no advertising ID, no analytics, no crash-reporting service, no tracking.
 * No third-party software that collects data. The app is built from Android's own libraries.
 * No location, contacts, camera, microphone, photos or files are accessed.
-* No notifications are sent.
+* No messages, reminders or marketing notifications are sent. The only notification the app shows is the one described in section 5, for a list you mark as priority.
 * Your information is not sold and not shared, because we do not have it.
 
-## 5. Permissions
+## 5. Notifications and permissions
 
-The app requests **no** permissions. Android's support library adds one internal permission named after the app; only the app itself can hold it, and it gives no access to your data, your device or the network.
+When you mark a list as **priority**, the app keeps a notification in your notification shade with the list's name, how many items are left and the first few of them. It is made on your phone from your own list. It is not sent anywhere, and nobody else can see it, apart from whatever your phone's lock screen settings let someone read over your shoulder. It goes away when every item is ticked, when you remove the priority mark, or when you delete the list.
+
+The app requests these permissions, all for that notification:
+
+* **Notifications** (Android 13 and later). The app asks the first time you mark a list as priority. If you say no, the app works as before and the list just sorts to the top without a notification.
+* **Run at startup** (receive the boot-completed signal), so that the notification comes back after your phone restarts.
+
+It requests no other permission. In particular it does not ask for internet access. Android's support library adds one internal permission named after the app; only the app itself can hold it, and it gives no access to your data, your device or the network.
 
 ## 6. How long information is kept, and deleting it
 
-Your lists stay on your phone until you delete them in the app (a list from the Lists screen, an item by swiping it away or from its edit dialog), clear the app's storage in Android settings, or uninstall the app. There is nothing on any server to delete.
+Your lists stay on your phone until you delete them in the app (a list from the Lists screen, an item by swiping it away or from its edit dialog), clear the app's storage in Android settings, or uninstall the app. There is nothing on any server to delete. A pinned notification is removed by taking the priority mark off the list.
 
 ## 7. Security
 

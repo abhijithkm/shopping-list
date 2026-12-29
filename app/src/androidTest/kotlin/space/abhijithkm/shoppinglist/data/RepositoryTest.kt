@@ -67,6 +67,26 @@ class RepositoryTest {
     }
 
     @Test
+    fun aPriorityListComesFirst_andItsOpenItemsAreInShoppingOrder() = runBlocking {
+        val older = repo.createList("Party")
+        repo.createList("Weekly")
+        val other = fallback().id
+        repo.addItem(older, "Candles", "", other)
+        val plates = repo.addItem(older, "Plates", "", other)
+        repo.addItem(older, "Milk", "2 l", categoryNamed(context.getString(R.string.cat_dairy)).id)
+        repo.setChecked(plates, true)
+        assertTrue(repo.observePinnedRows().first().isEmpty())
+
+        repo.setPriority(older, true)
+
+        assertEquals(listOf("Party", "Weekly"), repo.observeListSummaries().first().map { it.name })
+        val rows = repo.observePinnedRows().first()
+        assertEquals(listOf("Milk", "Candles"), rows.map { it.itemName })
+        assertEquals("2 l", rows.first().quantity)
+        assertEquals(3, rows.first().totalCount)
+    }
+
+    @Test
     fun newestListComesFirst() = runBlocking {
         repo.createList("First")
         repo.createList("Second")

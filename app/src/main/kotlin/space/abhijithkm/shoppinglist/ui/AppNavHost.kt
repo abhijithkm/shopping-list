@@ -1,6 +1,7 @@
 package space.abhijithkm.shoppinglist.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -18,7 +19,7 @@ private const val ROUTE_LIST = "list/{$LIST_ID_ARG}"
 private const val ROUTE_CATEGORIES = "categories"
 
 @Composable
-fun AppNavHost() {
+fun AppNavHost(listToOpen: Long? = null, onListOpened: () -> Unit = {}) {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = ROUTE_LISTS) {
         composable(ROUTE_LISTS) {
@@ -35,6 +36,13 @@ fun AppNavHost() {
         }
         composable(ROUTE_CATEGORIES) {
             CategoriesScreen(onBack = { navController.navigateUp() })
+        }
+    }
+    // Below NavHost, so the graph is set by the time this runs.
+    LaunchedEffect(listToOpen) {
+        if (listToOpen != null) {
+            navController.navigate("list/$listToOpen") { popUpTo(ROUTE_LISTS) }
+            onListOpened()
         }
     }
 }

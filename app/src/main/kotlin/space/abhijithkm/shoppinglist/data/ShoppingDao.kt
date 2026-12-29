@@ -13,14 +13,32 @@ interface ShoppingDao {
 
     @Query(
         """
-        SELECT l.id AS id, l.name AS name,
+        SELECT l.id AS id, l.name AS name, l.priority AS priority,
                (SELECT COUNT(*) FROM items i WHERE i.listId = l.id) AS totalCount,
                (SELECT COUNT(*) FROM items i WHERE i.listId = l.id AND i.checked = 0) AS openCount
         FROM shopping_lists l
-        ORDER BY l.createdAt DESC, l.id DESC
+        ORDER BY l.priority DESC, l.createdAt DESC, l.id DESC
         """,
     )
     fun observeListSummaries(): Flow<List<ListSummary>>
+
+    /** The open items of every priority list: lists in screen order, items in category order. */
+    @Query(
+        """
+        SELECT l.id AS listId, l.name AS listName,
+               (SELECT COUNT(*) FROM items t WHERE t.listId = l.id) AS totalCount,
+               i.name AS itemName, i.quantity AS quantity
+        FROM shopping_lists l
+        JOIN items i ON i.listId = l.id AND i.checked = 0
+        JOIN categories c ON c.id = i.categoryId
+        WHERE l.priority = 1
+        ORDER BY l.createdAt DESC, l.id DESC, c.sortOrder, c.name, i.createdAt, i.id
+        """,
+    )
+    fun observePinnedRows(): Flow<List<PinnedRow>>
+
+    @Query("UPDATE shopping_lists SET priority = :priority WHERE id = :id")
+    suspend fun setPriority(id: Long, priority: Boolean)
 
     @Query("SELECT * FROM shopping_lists WHERE id = :id")
     fun observeList(id: Long): Flow<ShoppingList?>

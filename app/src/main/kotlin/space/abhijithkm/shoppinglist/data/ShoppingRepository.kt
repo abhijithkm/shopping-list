@@ -15,9 +15,11 @@ interface ShoppingRepository {
     fun observeList(id: Long): Flow<ShoppingList?>
     fun observeItems(listId: Long): Flow<List<Item>>
     fun observeCategories(): Flow<List<Category>>
+    fun observePinnedRows(): Flow<List<PinnedRow>>
 
     suspend fun createList(name: String): Long
     suspend fun renameList(id: Long, name: String)
+    suspend fun setPriority(id: Long, priority: Boolean)
 
     /** Deletes the list and its items; null when it does not exist. */
     suspend fun deleteList(id: Long): DeletedList?
@@ -56,6 +58,9 @@ class RoomShoppingRepository(
     override fun observeList(id: Long) = dao.observeList(id)
     override fun observeItems(listId: Long) = dao.observeItems(listId)
     override fun observeCategories() = dao.observeCategories()
+    override fun observePinnedRows() = dao.observePinnedRows()
+
+    override suspend fun setPriority(id: Long, priority: Boolean) = dao.setPriority(id, priority)
 
     override suspend fun createList(name: String): Long =
         dao.upsertList(ShoppingList(name = name, createdAt = clock()))

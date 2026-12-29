@@ -1,6 +1,18 @@
 package space.abhijithkm.shoppinglist.ui.lists
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -66,6 +78,41 @@ fun ListsScreen(
     var renamingId by rememberSaveable { mutableStateOf<Long?>(null) }
     val deletedMessage = stringResource(R.string.list_deleted)
     val undoLabel = stringResource(R.string.undo)
+    val context = LocalContext.current
+    val offMessage = stringResource(R.string.notifications_off)
+    val settingsLabel = stringResource(R.string.settings)
+
+    /** Says why nothing is pinned, with a way to the app's page in system settings. */
+    fun explainNotificationsOff() {
+        scope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            val result = snackbarHostState.showSnackbar(offMessage, settingsLabel, duration = SnackbarDuration.Long)
+            if (result == SnackbarResult.ActionPerformed) {
+                val page = Uri.fromParts("package", context.packageName, null)
+                context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, page))
+            }
+        }
+    }
+
+    val askToNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (!granted) explainNotificationsOff()
+    }
+
+    fun togglePriority(summary: ListSummary) {
+        val marking = !summary.priority
+        scope.launch {
+            viewModel.setPriority(summary.id, marking)
+            if (!marking || NotificationManagerCompat.from(context).areNotificationsEnabled()) return@launch
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                askToNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                explainNotificationsOff()
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -99,6 +146,7 @@ fun ListsScreen(
                         summary = summary,
                         onOpen = { onOpenList(summary.id) },
                         onRename = { renamingId = summary.id },
+                        onTogglePriority = { togglePriority(summary) },
                         onDelete = {
                             scope.launch {
                                 val deleted = viewModel.deleteList(summary.id) ?: return@launch
@@ -147,6 +195,7 @@ private fun ListCard(
     summary: ListSummary,
     onOpen: () -> Unit,
     onRename: () -> Unit,
+    onTogglePriority: () -> Unit,
     onDelete: () -> Unit,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
@@ -161,6 +210,14 @@ private fun ListCard(
             modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (summary.priority) {
+                Icon(
+                    Icons.Default.Star,
+                    contentDescription = stringResource(R.string.priority),
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(end = 12.dp),
+                )
+            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = summary.name,
@@ -179,6 +236,19 @@ private fun ListCard(
                     Icon(Icons.Default.MoreVert, stringResource(R.string.more_options))
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                stringResource(
+                                    if (summary.priority) R.string.remove_priority else R.string.mark_priority,
+                                ),
+                            )
+                        },
+                        onClick = {
+                            menuOpen = false
+                            onTogglePriority()
+                        },
+                    )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.rename)) },
                         onClick = {
